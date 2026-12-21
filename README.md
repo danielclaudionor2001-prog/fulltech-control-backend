@@ -1,5 +1,9 @@
 # Fulltech Control Backend
 
+## Ponto facial em piloto
+
+O módulo `src/attendance/` prepara cadastro facial supervisionado e marcações via prova de presença/compare no servidor. Está **desativado por padrão**, sem conexão AWS nem homologação biométrica externa. Não é um REP-P certificado. As variáveis estão em `.env.example`; a migração é aditiva. Consulte a página `backend/ponto-facial-piloto` no repositório `fulltech-control-wiki-code` antes de configurar ou ativar. Nenhuma face real foi coletada pelos testes locais.
+
 Antes de comecar novos desenvolvimentos, consulte junto com a IA o repositorio de documentacao chamado `fulltech-control-wiki-code`.
 
 ## Visao geral

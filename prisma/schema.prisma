@@ -73,8 +73,87 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  attendanceFace AttendanceFaceProfile?
+  attendanceChallenges AttendanceChallenge[]
+  attendancePunches AttendancePunch[]
+
   @@index([role, isActive])
   @@index([locationStatus, lastLocationAt])
+}
+
+enum AttendanceFaceStatus {
+  PENDING
+  APPROVED
+  REVOKED
+}
+
+enum AttendancePurpose {
+  ENROLL
+  PUNCH
+}
+
+enum AttendanceChallengeStatus {
+  CREATED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum AttendancePunchKind {
+  ENTRY
+  BREAK_START
+  BREAK_END
+  EXIT
+}
+
+model AttendanceFaceProfile {
+  id String @id @default(uuid())
+  userId String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  providerFaceId String? @unique
+  status AttendanceFaceStatus @default(PENDING)
+  noticeVersion String
+  acknowledgedAt DateTime
+  approvedById String?
+  approvedAt DateTime?
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AttendanceChallenge {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  purpose AttendancePurpose
+  kind AttendancePunchKind?
+  profileId String?
+  providerSessionId String? @unique
+  noticeVersion String
+  status AttendanceChallengeStatus @default(CREATED)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  punch AttendancePunch?
+  @@unique([id, userId])
+  @@index([userId, createdAt])
+}
+
+model AttendancePunch {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  challengeId String @unique
+  challenge AttendanceChallenge @relation(fields: [challengeId, userId], references: [id, userId], onDelete: Restrict)
+  kind AttendancePunchKind
+  recordedAt DateTime @default(now())
+  @@unique([challengeId, userId])
+  @@index([userId, recordedAt])
+}
+
+model AttendanceFaceCleanup {
+  id String @id @default(uuid())
+  providerFaceId String @unique
+  createdAt DateTime @default(now())
 }
 
 model UserActivityLog {

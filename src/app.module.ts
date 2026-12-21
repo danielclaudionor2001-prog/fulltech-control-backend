@@ -10,6 +10,7 @@ import { CustomersModule } from './customers/customers.module';
 import { AccessListModule } from './access-list/access-list.module';
 import { WhatsAppModule } from './whatsapp/whatsapp.module';
 import { ActivityLogsModule } from './activity-logs/activity-logs.module';
+import { AttendanceModule } from './attendance/attendance.module';
 
 @Module({
   controllers: [HealthController],
@@ -24,6 +25,7 @@ import { ActivityLogsModule } from './activity-logs/activity-logs.module';
     AccessListModule,
     WhatsAppModule,
     ActivityLogsModule,
+    AttendanceModule,
   ],
 })
 export class AppModule {}
